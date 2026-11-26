@@ -1,0 +1,274 @@
+<title>Rapport des demandes de visite</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Mise en page : bandeau marine en tête, indicateurs, deux graphiques pleine largeur, tableaux côte à côte. Charte Immocontact / Touchbase. */
+:root{
+  --marine:#213163; --marine-dark:#161F3E; --action:#0066DC; --action-10:#EAF3FB; --rouge:#C8102E; --rouge-10:#FAE8EB;
+  --texte:#111111; --texte-2:#4A4A4A; --bordure:#E6EBF0; --surface:#F0F1F2; --carte:#FFFFFF; --lumiere:#F3F8FF;
+  --bar:#0066DC; --bar-muted:#99C2F2; --grid:#E6EBF0; --head-fg:#FFFFFF; --head-accent:#E87B8C; --warn-bg:#FEF3C7; --warn-fg:#8A5A00;
+  --logo-ink:#203467; --font:'Inter',Arial,Helvetica,sans-serif;
+  --shadow:0 2px 8px rgba(0,0,0,.10);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --marine:#9BA5C9; --marine-dark:#0E1430; --action:#3386E5; --action-10:#1B2A4A; --rouge:#E87B8C; --rouge-10:#3A1B24;
+  --texte:#F2F4F8; --texte-2:#B4BBCB; --bordure:#2B3558; --surface:#0E1430; --carte:#161F3E; --lumiere:#1B2547;
+  --bar:#3386E5; --bar-muted:#46527F; --grid:#2B3558; --warn-bg:#3A2E0C; --warn-fg:#F5C566; --shadow:0 2px 8px rgba(0,0,0,.4); --logo-ink:#FFFFFF;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --marine:#9BA5C9; --marine-dark:#0E1430; --action:#3386E5; --action-10:#1B2A4A; --rouge:#E87B8C; --rouge-10:#3A1B24;
+  --texte:#F2F4F8; --texte-2:#B4BBCB; --bordure:#2B3558; --surface:#0E1430; --carte:#161F3E; --lumiere:#1B2547;
+  --bar:#3386E5; --bar-muted:#46527F; --grid:#2B3558; --warn-bg:#3A2E0C; --warn-fg:#F5C566; --shadow:0 2px 8px rgba(0,0,0,.4); --logo-ink:#FFFFFF;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--surface);color:var(--texte);font-family:var(--font);font-size:16px;line-height:1.5;margin:0}
+.band{background:#213163;color:#fff}
+:root[data-theme="dark"] .band{background:#161F3E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .band{background:#161F3E}}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.topbar{background:var(--carte);border-bottom:1px solid var(--bordure)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo-svg{display:block;height:32px;width:auto;max-width:100%}
+.lg-ink{fill:var(--logo-ink)}
+.tools{display:flex;align-items:center;gap:16px}
+.tools small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--texte-2);font-weight:500}
+.tg{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;border:1px solid var(--bordure);background:var(--carte);color:var(--texte);cursor:pointer;padding:0}
+.tg:hover{background:var(--action-10);color:var(--action)}
+.tg:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+.tg svg{width:20px;height:20px}
+.tg .sun{display:none}
+:root[data-theme="dark"] .tg .sun{display:block}
+:root[data-theme="dark"] .tg .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tg .sun{display:block}:root:not([data-theme="light"]) .tg .moon{display:none}}
+@media (max-width:520px){.tools small{display:none}.logo-svg{height:26px}}
+.hero{padding-block:32px}
+.hero h1{font-size:clamp(28px,4vw,40px);line-height:1.2;font-weight:700;margin:0 0 8px;text-wrap:balance}
+.hero p{margin:0;color:#C5CBE0;max-width:68ch}
+main{padding-block:24px 40px;display:flex;flex-direction:column;gap:32px}
+.mock{display:flex;gap:12px;align-items:flex-start;background:var(--warn-bg);color:var(--warn-fg);border-left:4px solid #F59E0B;border-radius:8px;padding:12px 16px;font-size:14px}
+.mock b{font-weight:600}
+.lede{font-size:18px;max-width:72ch;margin:0}
+.lede b{font-weight:600;color:var(--action)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.card{background:var(--carte);border:1px solid var(--bordure);border-radius:8px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.kpi .l{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--texte-2);margin:0 0 8px}
+.kpi .v{font-size:36px;font-weight:700;line-height:1.1;margin:0;font-variant-numeric:tabular-nums;color:var(--marine)}
+.kpi .h{font-size:13px;color:var(--texte-2);margin:8px 0 0}
+section h2{font-size:20px;font-weight:600;margin:0 0 4px}
+section .note{font-size:14px;color:var(--texte-2);margin:0 0 16px;max-width:75ch}
+.chart{position:relative;min-height:240px}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{fill:var(--texte-2);font-family:var(--font);font-size:12px}
+.chart .g{stroke:var(--grid);stroke-width:1}
+.chart rect.b{fill:var(--bar)}
+.chart rect.b.we{fill:var(--bar-muted)}
+.chart rect.b:hover{fill:var(--marine)}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--texte-2);margin-top:12px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px}
+.tw{overflow-x:auto;padding:8px 20px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:12px 8px;border-bottom:1px solid var(--bordure);text-align:left;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--texte-2)}
+.n{text-align:right}
+.share{display:inline-block;height:6px;border-radius:9999px;background:var(--bar);vertical-align:middle;margin-left:8px}
+.pill{display:inline-block;font-size:12px;font-weight:500;padding:2px 10px;border-radius:6px;background:var(--action-10);color:var(--action)}
+details{font-size:14px;color:var(--texte-2);max-width:80ch}
+summary{cursor:pointer;color:var(--texte);font-weight:500}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+details li{margin:6px 0}
+footer{background:#161F3E;color:#C5CBE0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:24px}
+footer b{color:#fff;font-weight:600}
+</style>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="top">
+      <svg class="logo-svg" viewBox="0 0 592 115" fill="none" role="img" aria-label="Touchbase" xmlns="http://www.w3.org/2000/svg">
+<path d="M137.626 91.8148V39.8322H118.842V27.4116H170.776V39.8322H151.439V91.8148H137.626Z" class="lg-ink"/>
+<path d="M191.954 92.7349C186.982 92.7349 182.551 91.6423 178.649 89.4687C174.747 87.2951 171.685 84.305 169.44 80.4983C167.196 76.6916 166.08 72.3444 166.08 67.4336C166.08 62.5229 167.196 58.1757 169.44 54.369C171.685 50.5623 174.747 47.5721 178.649 45.3985C182.551 43.2249 186.982 42.1324 191.954 42.1324C196.927 42.1324 201.266 43.2249 205.168 45.3985C209.07 47.5721 212.12 50.5623 214.33 54.369C216.54 58.1757 217.645 62.5229 217.645 67.4336C217.645 72.3444 216.54 76.6916 214.33 80.4983C212.12 84.305 209.07 87.2951 205.168 89.4687C201.266 91.6423 196.869 92.7349 191.954 92.7349ZM191.954 81.3263C194.348 81.3263 196.501 80.7283 198.4 79.5322C200.299 78.3362 201.795 76.6801 202.866 74.564C203.936 72.4479 204.443 70.0672 204.385 67.4336C204.443 64.731 203.936 62.3274 202.866 60.2113C201.795 58.0952 200.299 56.4391 198.4 55.243C196.501 54.0469 194.348 53.4489 191.954 53.4489C189.56 53.4489 187.316 54.0585 185.417 55.289C183.517 56.5196 182.01 58.1757 180.905 60.2573C179.8 62.3389 179.282 64.731 179.339 67.4336C179.282 70.0672 179.8 72.4479 180.905 74.564C182.01 76.6801 183.517 78.3362 185.417 79.5322C187.316 80.7283 189.503 81.3263 191.954 81.3263Z" class="lg-ink"/>
+<path d="M242.507 92.7349C238.95 92.7349 235.888 91.9528 233.345 90.3888C230.801 88.8247 228.833 86.5821 227.451 83.6724C226.07 80.7628 225.38 77.2436 225.38 73.1379V43.1444H238.455V71.0218C238.455 73.2299 238.823 75.1505 239.56 76.7721C240.297 78.3937 241.344 79.6357 242.691 80.4983C244.038 81.3608 245.695 81.7863 247.663 81.7863C249.079 81.7863 250.38 81.5563 251.577 81.0963C252.774 80.6363 253.821 79.9808 254.707 79.1182C255.594 78.2557 256.284 77.2436 256.779 76.0821C257.274 74.9205 257.516 73.6554 257.516 72.3099V43.1444H270.591V91.8148H258.16L257.7 81.7863L260.094 80.6823C259.358 82.9479 258.126 85.0065 256.411 86.8466C254.696 88.6867 252.636 90.1243 250.242 91.1708C247.847 92.2174 245.269 92.7349 242.507 92.7349Z" class="lg-ink"/>
+<path d="M303.096 92.7349C298.434 92.7349 294.256 91.6308 290.573 89.4227C286.89 87.2146 283.989 84.213 281.871 80.4063C279.753 76.5996 278.695 72.2754 278.695 67.4336C278.695 62.5919 279.753 58.2677 281.871 54.461C283.989 50.6543 286.89 47.6526 290.573 45.4445C294.256 43.2364 298.434 42.1324 303.096 42.1324C307.458 42.1324 311.441 42.9259 315.066 44.5245C318.692 46.1231 321.512 48.3312 323.538 51.1488L316.356 59.7972C315.492 58.6357 314.422 57.5776 313.133 56.6231C311.844 55.6685 310.451 54.921 308.943 54.369C307.435 53.8169 305.893 53.5409 304.293 53.5409C301.772 53.5409 299.551 54.139 297.617 55.335C295.683 56.5311 294.164 58.1757 293.059 60.2573C291.954 62.3389 291.402 64.731 291.402 67.4336C291.402 70.1363 291.966 72.3444 293.105 74.426C294.245 76.5076 295.787 78.1637 297.755 79.3942C299.724 80.6248 301.933 81.2343 304.385 81.2343C305.985 81.2343 307.481 81.0158 308.897 80.5903C310.313 80.1648 311.648 79.4862 312.903 78.5662C314.157 77.6461 315.308 76.5421 316.356 75.254L323.446 83.9024C321.42 86.5361 318.554 88.6752 314.836 90.2968C311.119 91.9183 307.205 92.7349 303.096 92.7349Z" class="lg-ink"/>
+<path d="M329.984 91.8148V23.7314H342.875V53.0809L340.297 54.185C340.976 51.9768 342.184 49.9642 343.934 48.1587C345.683 46.3531 347.79 44.8925 350.241 43.7884C352.693 42.6844 355.271 42.1324 357.976 42.1324C361.659 42.1324 364.744 42.8684 367.23 44.3405C369.717 45.8125 371.593 48.0321 372.847 51.0108C374.102 53.9894 374.735 57.6466 374.735 62.0053V91.8148H361.659V63.0174C361.659 60.8093 361.349 58.9692 360.739 57.4971C360.129 56.025 359.185 54.9555 357.93 54.277C356.676 53.5984 355.122 53.2994 353.28 53.3569C351.807 53.3569 350.437 53.5869 349.182 54.0469C347.928 54.507 346.846 55.1625 345.96 56.025C345.073 56.8876 344.36 57.8651 343.842 58.9692C343.324 60.0732 343.059 61.2693 343.059 62.5574V91.8148H329.984Z" class="lg-ink"/>
+<path d="M410.002 92.7349C407.734 92.7349 405.525 92.3784 403.372 91.6768C401.22 90.9753 399.275 90.0092 397.525 88.7787C395.775 87.5481 394.302 86.1451 393.105 84.5465C391.908 82.9479 391.091 81.2918 390.665 79.5782L392.691 79.6702L392.414 91.7228H385.6V23.7314H392.507V55.289L391.125 55.657C391.551 53.9434 392.334 52.2989 393.473 50.7348C394.613 49.1707 396.04 47.7906 397.755 46.5946C399.47 45.3985 401.358 44.467 403.418 43.7884C405.478 43.1099 407.608 42.7764 409.818 42.7764C414.111 42.7764 417.967 43.8459 421.374 45.9965C424.781 48.1472 427.497 51.0913 429.523 54.829C431.549 58.5667 432.562 62.8679 432.562 67.7096C432.562 72.5514 431.583 76.8641 429.615 80.6363C427.647 84.4085 424.965 87.3641 421.558 89.5147C418.151 91.6653 414.295 92.7349 410.002 92.7349ZM408.897 86.2026C412.154 86.2026 415.032 85.386 417.553 83.7644C420.073 82.1429 422.053 79.9347 423.492 77.1401C424.931 74.3455 425.656 71.2058 425.656 67.7096C425.656 64.2135 424.931 60.9933 423.492 58.2332C422.053 55.473 420.073 53.2994 417.553 51.7008C415.032 50.1022 412.154 49.3087 408.897 49.3087C405.64 49.3087 402.762 50.1022 400.241 51.7008C397.721 53.2994 395.741 55.473 394.302 58.2332C392.863 60.9933 392.138 64.156 392.138 67.7096C392.138 71.2633 392.863 74.4375 394.302 77.2321C395.741 80.0268 397.721 82.2119 400.241 83.8104C402.762 85.409 405.64 86.2026 408.897 86.2026Z" fill="#C52126"/>
+<path d="M459.53 92.7349C455.352 92.7349 451.577 91.6423 448.204 89.4687C444.832 87.2951 442.161 84.3165 440.193 80.5443C438.225 76.7721 437.246 72.4939 437.246 67.7096C437.246 62.9254 438.259 58.5667 440.285 54.829C442.311 51.0913 445.027 48.1472 448.434 45.9965C451.841 43.8459 455.663 42.7764 459.898 42.7764C462.419 42.7764 464.744 43.1444 466.896 43.8804C469.049 44.6165 470.96 45.64 472.652 46.9626C474.344 48.2852 475.748 49.8147 476.887 51.5628C478.027 53.3109 478.809 55.197 479.235 57.2211L477.21 56.2091L477.486 43.7884H484.392V91.8148H477.394V80.0382L479.235 78.8422C478.809 80.6823 477.981 82.4419 476.749 84.1325C475.518 85.823 474.033 87.3066 472.283 88.5947C470.534 89.8827 468.565 90.8948 466.39 91.6308C464.215 92.3669 461.924 92.7349 459.53 92.7349ZM461.095 86.1105C464.284 86.1105 467.138 85.3285 469.659 83.7644C472.18 82.2004 474.159 80.0268 475.598 77.2321C477.037 74.4375 477.762 71.2633 477.762 67.7096C477.762 64.156 477.037 60.9933 475.598 58.2332C474.159 55.473 472.18 53.2994 469.659 51.7008C467.138 50.1022 464.284 49.3087 461.095 49.3087C457.907 49.3087 454.972 50.1022 452.486 51.7008C450 53.2994 448.031 55.473 446.593 58.2332C445.154 60.9933 444.429 64.156 444.429 67.7096C444.429 71.2633 445.131 74.3455 446.547 77.1401C447.962 79.9347 449.919 82.1199 452.44 83.7184C454.96 85.317 457.838 86.1105 461.095 86.1105Z" fill="#C52126"/>
+<path d="M511.74 92.7349C507.631 92.7349 503.948 91.9643 500.69 90.4348C497.433 88.9052 494.855 86.8811 492.955 84.3625L497.836 80.1303C499.62 82.2809 501.715 83.9024 504.143 85.0065C506.572 86.1105 509.288 86.6626 512.292 86.6626C513.823 86.6626 515.204 86.4901 516.436 86.1566C517.668 85.823 518.738 85.317 519.659 84.6385C520.58 83.9599 521.282 83.1664 521.777 82.2464C522.272 81.3263 522.513 80.3143 522.513 79.2102C522.513 77.1861 521.627 75.4955 519.843 74.15C519.049 73.5979 517.909 73.0344 516.436 72.4479C514.963 71.8613 513.179 71.2978 511.095 70.7458C507.654 69.7682 504.799 68.7677 502.532 67.7556C500.264 66.7436 498.48 65.559 497.191 64.2135C496.27 63.1094 495.58 61.9133 495.119 60.6253C494.659 59.3372 494.429 57.9226 494.429 56.3931C494.429 54.4265 494.843 52.6209 495.672 50.9648C496.5 49.3087 497.663 47.8481 499.171 46.5946C500.679 45.341 502.451 44.3865 504.512 43.7424C506.572 43.0984 508.793 42.7764 511.187 42.7764C513.455 42.7764 515.699 43.0869 517.909 43.6964C520.119 44.306 522.18 45.203 524.079 46.3646C525.978 47.5261 527.612 48.9062 528.959 50.5048L524.723 55.105C523.561 53.8744 522.272 52.7704 520.856 51.7928C519.44 50.8153 517.955 50.0448 516.39 49.4927C514.825 48.9407 513.213 48.6647 511.556 48.6647C510.082 48.6647 508.713 48.8487 507.458 49.2167C506.204 49.5847 505.122 50.0908 504.235 50.7348C503.349 51.3788 502.67 52.1609 502.21 53.0809C501.749 54.0009 501.519 55.013 501.519 56.1171C501.519 57.0371 501.703 57.8651 502.071 58.6012C502.44 59.3372 502.958 59.9812 503.637 60.5333C504.5 61.2118 505.709 61.8328 507.274 62.4194C508.839 63.0059 510.785 63.6039 513.121 64.2135C515.826 64.9495 518.105 65.697 519.981 66.4676C521.857 67.2381 523.4 68.1351 524.631 69.1817C526.289 70.4123 527.474 71.8153 528.176 73.4139C528.878 75.0125 529.235 76.8181 529.235 78.8422C529.235 81.5448 528.487 83.937 526.979 86.0186C525.471 88.1002 523.4 89.7447 520.764 90.9408C518.128 92.1369 515.112 92.7349 511.74 92.7349Z" fill="#C52126"/>
+<path d="M559.438 92.7349C554.65 92.7349 550.402 91.6883 546.685 89.6067C542.967 87.5251 540.066 84.604 537.983 80.8663C535.9 77.1286 534.852 72.8274 534.852 67.9856C534.852 64.248 535.439 60.8553 536.602 57.8191C537.764 54.783 539.41 52.1264 541.528 49.8607C543.646 47.5951 546.178 45.824 549.125 44.5705C552.071 43.3169 555.26 42.6844 558.701 42.6844C561.959 42.6844 564.917 43.2709 567.587 44.4325C570.257 45.594 572.559 47.2041 574.493 49.2627C576.427 51.3213 577.889 53.7594 578.867 56.5771C579.845 59.3947 580.283 62.4999 580.156 65.8695L580.064 69.0897H540.009L538.996 63.2934H574.815L573.158 64.8575V62.6494C573.031 60.4413 572.387 58.3137 571.224 56.2551C570.062 54.1965 568.416 52.5289 566.298 51.2408C564.18 49.9527 561.648 49.3087 558.701 49.3087C555.26 49.3087 552.29 49.9987 549.769 51.3788C547.249 52.7589 545.315 54.7945 543.968 57.4971C542.622 60.1998 541.942 63.5349 541.942 67.5256C541.942 71.5163 542.679 74.6215 544.152 77.4161C545.626 80.2108 547.732 82.3729 550.46 83.9024C553.188 85.432 556.491 86.2026 560.359 86.2026C562.626 86.2026 564.882 85.823 567.127 85.0525C569.371 84.282 571.834 82.7639 574.539 80.4983L578.13 85.4665C576.714 86.8811 575.034 88.1232 573.066 89.1927C571.098 90.2623 568.957 91.1248 566.62 91.7688C564.284 92.4129 561.889 92.7349 559.438 92.7349Z" fill="#C52126"/>
+<path d="M586.797 92.5164C585.819 92.5164 584.933 92.2864 584.139 91.8263C583.344 91.3663 582.711 90.7568 582.251 89.9862C581.791 89.2157 581.549 88.3532 581.549 87.3871C581.549 86.6626 581.687 85.9955 581.952 85.386C582.216 84.7765 582.596 84.2245 583.08 83.7529C583.563 83.2814 584.115 82.9134 584.76 82.6489C585.393 82.3844 586.072 82.2579 586.797 82.2579C587.523 82.2579 588.167 82.3959 588.8 82.6604C589.433 82.9249 589.986 83.2929 590.469 83.7644C590.953 84.2245 591.321 84.765 591.597 85.386C591.873 86.007 592 86.6626 592 87.3871C592 88.1116 591.862 88.7787 591.597 89.3882C591.332 89.9977 590.953 90.5498 590.481 91.0213C590.009 91.4928 589.456 91.8608 588.823 92.1254C588.19 92.3899 587.523 92.5164 586.797 92.5164ZM586.797 91.3548C587.534 91.3548 588.202 91.1823 588.823 90.8258C589.433 90.4693 589.928 89.9977 590.296 89.3997C590.665 88.8017 590.849 88.1347 590.849 87.3986C590.849 86.6626 590.665 85.9956 590.296 85.3975C589.928 84.7995 589.433 84.3165 588.823 83.9599C588.213 83.6034 587.534 83.4194 586.797 83.4194C586.061 83.4194 585.347 83.6034 584.726 83.9599C584.115 84.3165 583.621 84.7995 583.252 85.3975C582.884 85.9956 582.7 86.6626 582.7 87.3986C582.7 88.1347 582.884 88.8017 583.252 89.3997C583.621 89.9977 584.115 90.4693 584.726 90.8258C585.336 91.1823 586.026 91.3548 586.797 91.3548ZM584.91 90.0207V84.581H587.2C587.73 84.581 588.156 84.742 588.478 85.0525C588.812 85.363 588.973 85.7655 588.973 86.2716C588.973 86.7776 588.8 87.1801 588.455 87.4906C588.11 87.8126 587.695 87.9736 587.2 87.9736H585.485L585.957 87.7091V90.0207H584.898H584.91ZM585.957 87.3296L585.531 87.0996H586.855C587.166 87.0996 587.43 87.0306 587.626 86.8811C587.833 86.7431 587.925 86.5591 587.925 86.3291C587.925 86.076 587.833 85.8805 587.672 85.7425C587.499 85.6045 587.246 85.5355 586.901 85.5355H585.462L585.957 85.2825V87.3296ZM587.833 90.0207L586.843 87.7781L587.81 87.4676L588.984 90.0322H587.833V90.0207Z" fill="#C52126"/>
+<path d="M94.2449 32.5639L50.7481 1.0523C49.0907 -0.350767 46.6505 -0.350767 44.9931 1.0523L1.62293 32.4604L1.49632 32.5639C0.540976 33.4034 0 34.6225 0 35.899V87.5941C0 90.0437 1.99125 92.0333 4.44291 92.0333H16.4019V110.549C16.4019 112.32 17.4609 113.93 19.0838 114.632C19.6478 114.873 20.2348 115 20.8448 115C21.9843 115 23.0663 114.574 23.895 113.792L46.9728 92.0333H91.2868C93.7384 92.0333 95.7412 90.0437 95.7412 87.5941V35.899C95.7412 34.6225 95.1887 33.4149 94.2449 32.5754V32.5639ZM20.8448 83.1434H8.88581V38.0151L47.8706 10.1953L86.8554 38.0151V83.1434H45.2233C44.0838 83.1434 43.0018 83.5689 42.1731 84.351L25.3108 100.245V87.5826C25.3108 85.133 23.3195 83.1319 20.8678 83.1319L20.8448 83.1434Z" class="lg-ink"/>
+<path d="M25.4143 44.283H48.2504C49.8503 44.283 51.1395 42.9949 51.1395 41.3963C51.1395 39.7977 49.8503 38.5097 48.2504 38.5097H25.4143C23.8144 38.5097 22.5253 39.7977 22.5253 41.3963C22.5253 42.9949 23.8144 44.283 25.4143 44.283Z" fill="#C52D27"/>
+<path d="M71.3858 56.2321H71.3973C72.9857 56.2321 74.2748 54.944 74.2863 53.3569C74.2863 51.7583 73.0087 50.4588 71.4088 50.4473L25.4143 50.1943H25.4028C23.8144 50.1943 22.5253 51.4823 22.5138 53.0694C22.5138 54.668 23.7914 55.9675 25.3913 55.979L71.3858 56.2321Z" fill="#C52D27"/>
+<path d="M71.4088 63.1899H49.9079C48.308 63.1899 47.0188 64.478 47.0188 66.0765C47.0188 67.6751 48.308 68.9632 49.9079 68.9632H71.4088C73.0087 68.9632 74.2978 67.6751 74.2978 66.0765C74.2978 64.478 73.0087 63.1899 71.4088 63.1899Z" fill="#C52D27"/>
+</svg>
+      <div class="tools">
+        <small>Rapport mensuel · Octobre 2026</small>
+        <button class="tg" id="tg" type="button" aria-label="Passer en mode sombre" title="Basculer entre mode clair et mode sombre">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="band">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Rapport des demandes de visite</h1>
+      <p>Messages envoyés dans Touchbase sur les fiches de la Chambre immobilière de Victoria, du 1<sup>er</sup> au 31 octobre 2026.</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+<main>
+  <div class="mock"><b>Données fictives.</b><span>Les chiffres de cette page servent à présenter la mise en page du rapport. Ils ne correspondent à aucune activité réelle.</span></div>
+
+  <p class="lede" id="lede"></p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section>
+    <h2>Demandes de visite par jour</h2>
+    <p class="note">Nombre de messages « Demande de visite » envoyés chaque jour du mois.</p>
+    <div class="card">
+      <div class="chart" id="c-day" role="img" aria-label="Diagramme à barres des demandes de visite par jour, octobre 2026"></div>
+      <div class="legend"><span><i style="background:var(--bar)"></i>Jour de semaine</span><span><i style="background:var(--bar-muted)"></i>Fin de semaine</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Demandes de visite selon l’heure</h2>
+    <p class="note">Heure d’envoi de chaque demande.</p>
+    <div class="card"><div class="chart" id="c-hour" role="img" aria-label="Diagramme à barres des demandes de visite selon l’heure du jour"></div></div>
+  </section>
+
+  <div class="two">
+    <section>
+      <h2>Tous les messages par type</h2>
+      <p class="note">Ensemble des messages du mois, liés ou non à une visite.</p>
+      <div class="card tw"><table><thead><tr><th>Type de message</th><th class="n">Messages</th><th class="n">Part</th></tr></thead><tbody id="t-type"></tbody></table></div>
+    </section>
+    <section>
+      <h2>Demandes par chambre de l’expéditeur</h2>
+      <p class="note">Chambre immobilière du courtier qui demande la visite.</p>
+      <div class="card tw"><table><thead><tr><th>Chambre</th><th class="n">Demandes</th><th class="n">Part</th></tr></thead><tbody id="t-board"></tbody></table></div>
+    </section>
+  </div>
+
+  <section>
+    <h2>Propriétés les plus demandées</h2>
+    <p class="note">Les dix numéros MLS® qui ont reçu le plus de demandes de visite ce mois-ci.</p>
+    <div class="card tw"><table><thead><tr><th>Numéro MLS®</th><th>Secteur</th><th class="n">Demandes</th><th class="n">Courtiers demandeurs</th><th class="n">Confirmations</th></tr></thead><tbody id="t-list"></tbody></table></div>
+  </section>
+
+  <details>
+    <summary>Comment les chiffres sont comptés</summary>
+    <ul>
+      <li>Chaque ligne de l’exportation est un message adressé à un destinataire. Une demande envoyée à plusieurs courtiers pour la même propriété compte une fois par destinataire.</li>
+      <li>Les messages identiques (même type, mêmes courtiers, même propriété, même minute) sont comptés tels quels, sans retrait des doublons.</li>
+      <li>Les messages sans heure d’envoi sont exclus du graphique par heure seulement.</li>
+    </ul>
+  </details>
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Propulsé par <b>Touchbase Real Estate</b></span>
+    <span>Fièrement canadien</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Générateur pseudo-aléatoire fixe : les mêmes données fictives s'affichent à chaque ouverture.
+  function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  var r=rng(2610);
+  var fmt=new Intl.NumberFormat('fr-CA');
+  var jours=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  var joursC=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+
+  var days=[];
+  for(var d=1;d<=31;d++){
+    var dow=new Date(Date.UTC(2026,9,d)).getUTCDay();
+    var base=(dow===0||dow===6)?34:78;
+    var v=Math.round(base*(0.7+r()*0.7)+(dow===2||dow===4?14:0));
+    days.push({d:d,dow:dow,n:v});
+  }
+  var total=days.reduce(function(a,x){return a+x.n},0);
+  var peak=days.reduce(function(a,x){return x.n>a.n?x:a});
+
+  var hw=[.2,.1,.1,.1,.2,.6,1.5,4,8,10.5,11,9,6.5,7,8.5,9,8.5,9,7.5,5,3,1.8,.9,.4];
+  var hsum=hw.reduce(function(a,b){return a+b});
+  var hours=hw.map(function(w,h){return{h:h,n:Math.round(total*w/hsum)}});
+
+  var conf=Math.round(total*.64), canc=Math.round(total*.11), rep=Math.round(total*.42);
+  var info=Math.round(total*.23), autre=Math.round(total*.09);
+  var allMsgs=total+conf+canc+rep+info+autre;
+  var types=[['Demande de visite',total],['Confirmation de visite',conf],['Rapport de visite',rep],['Demande d’information',info],['Annulation de visite',canc],['Autre message',autre]].sort(function(a,b){return b[1]-a[1]});
+
+  var bw=[['Chambre immobilière de Victoria',.46],['Chambre immobilière du Grand Vancouver',.24],['Chambre immobilière de la vallée du Fraser',.13],['Chambre immobilière de Nanaimo',.09],['Autre chambre',.08]];
+  var boards=bw.map(function(b){return[b[0],Math.round(total*b[1])]});
+
+  var secteurs=['Oak Bay','James Bay','Saanich Est','Langford','Fairfield','Sidney','Colwood','Cordova Bay','Esquimalt','Fernwood'];
+  var listings=[];
+  var used={};
+  for(var i=0;i<10;i++){
+    var id; do{id=1000000+Math.floor(r()*99999)}while(used[id]); used[id]=1;
+    var req=Math.round(42-i*3.1+r()*4);
+    var ag=Math.max(4,Math.round(req*(0.55+r()*.25)));
+    listings.push({id:'MLS® '+id,sec:secteurs[i],req:req,ag:ag,conf:Math.round(req*(0.5+r()*.3))});
+  }
+  listings.sort(function(a,b){return b.req-a.req});
+  var agents=Math.round(total/3.1);
+  var listingsCount=Math.round(total/4.4);
+
+  function el(id){return document.getElementById(id)}
+  el('lede').innerHTML='Les membres ont envoyé <b>'+fmt.format(total)+'</b> demandes de visite sur <b>'+fmt.format(listingsCount)+'</b> propriétés ce mois-ci. La journée la plus chargée a été le <b>'+jours[peak.dow]+' '+peak.d+' octobre</b>, avec <b>'+fmt.format(peak.n)+'</b> demandes.';
+
+  var kp=[['Demandes de visite',total,'Du 1er au 31 octobre'],['Propriétés avec demande',listingsCount,'Numéros MLS® distincts'],['Courtiers demandeurs',agents,'Identifiants distincts'],['Confirmations',conf,'Messages « Confirmer une visite »'],['Annulations',canc,'Messages « Annuler une visite »'],['Rapports de visite',rep,'Commentaires envoyés après une visite']];
+  el('kpis').innerHTML=kp.map(function(k){return '<div class="card kpi"><p class="l">'+k[0]+'</p><p class="v">'+fmt.format(k[1])+'</p><p class="h">'+k[2]+'</p></div>'}).join('');
+
+  function rows(id,data,sum,withBar){
+    el(id).innerHTML=data.map(function(x){var p=x[1]/sum*100;return '<tr><td>'+x[0]+'</td><td class="n">'+fmt.format(x[1])+'</td><td class="n">'+p.toFixed(1).replace('.',',')+' %'+(withBar?'<span class="share" style="width:'+Math.round(p*.8)+'px"></span>':'')+'</td></tr>'}).join('');
+  }
+  rows('t-type',types,allMsgs,false);
+  rows('t-board',boards,total,true);
+  el('t-list').innerHTML=listings.map(function(x){return '<tr><td><b>'+x.id+'</b></td><td><span class="pill">'+x.sec+'</span></td><td class="n">'+x.req+'</td><td class="n">'+x.ag+'</td><td class="n">'+x.conf+'</td></tr>'}).join('');
+
+  function bars(host,data,o){
+    var W=Math.max(300,host.clientWidth),H=240,m={t:10,r:8,b:28,l:40};
+    var max=Math.max.apply(null,data.map(function(x){return x.n}));
+    var step=max>100?50:20; var top=Math.ceil(max/step)*step;
+    var iw=W-m.l-m.r, bw=iw/data.length, gap=Math.min(6,bw*.2);
+    var y=function(v){return H-m.b-(v/top)*(H-m.b-m.t)};
+    var s='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'">';
+    for(var t=0;t<=top;t+=step){s+='<line class="g" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y(t)+'" y2="'+y(t)+'"/><text x="'+(m.l-8)+'" y="'+(y(t)+4)+'" text-anchor="end">'+t+'</text>'}
+    var every=Math.ceil(data.length/Math.floor(iw/o.minLabel));
+    data.forEach(function(x,i){
+      var bx=m.l+i*bw+gap/2, h=y(0)-y(x.n);
+      s+='<rect class="b'+(x.we?' we':'')+'" x="'+bx+'" y="'+y(x.n)+'" width="'+(bw-gap)+'" height="'+h+'" rx="2"><title>'+x.tip+'</title></rect>';
+      if(i%every===0)s+='<text x="'+(bx+(bw-gap)/2)+'" y="'+(H-8)+'" text-anchor="middle">'+x.lab+'</text>';
+    });
+    host.innerHTML=s+'</svg>';
+  }
+  var dd=days.map(function(x){return{n:x.n,we:x.dow===0||x.dow===6,lab:x.d,tip:joursC[x.dow]+' '+x.d+' oct. : '+x.n+' demandes'}});
+  var hd=hours.map(function(x){var h=('0'+x.h).slice(-2);return{n:x.n,lab:h+' h',tip:h+' h à '+h+' h 59 : '+x.n+' demandes'}});
+  function draw(){bars(el('c-day'),dd,{minLabel:22});bars(el('c-hour'),hd,{minLabel:34})}
+  draw();
+  if(window.ResizeObserver){var t;new ResizeObserver(function(){clearTimeout(t);t=setTimeout(draw,60)}).observe(el('c-day'))}
+})();
+
+  (function(){
+    var root=document.documentElement,b=document.getElementById('tg');
+    function cur(){var t=root.getAttribute('data-theme');if(t==='dark'||t==='light')return t;return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+    function label(){b.setAttribute('aria-label',cur()==='dark'?'Passer en mode clair':'Passer en mode sombre')}
+    try{var s=localStorage.getItem('tb-theme');if(s==='dark'||s==='light')root.setAttribute('data-theme',s)}catch(e){}
+    label();
+    b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('tb-theme',n)}catch(e){}label()});
+  })();
+</script>
